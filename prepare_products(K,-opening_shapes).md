@@ -1,4 +1,3 @@
-## prepare_products(K, opening_shapes) 
  
 * prepare_products(K, opening_shapes)  
 opening_shapes is empty right now, it has to do with integrate_openings_into_walls.  
