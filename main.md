@@ -1,4 +1,3 @@
-# main.cpp  
 
 The program starts with the arguments that are written to the command line. If we have graph as an argument, then a Graph object will be initialized and run. If we have clip as an argument, a Clip object will be initialized and run. But not both graph and clip. 
 
