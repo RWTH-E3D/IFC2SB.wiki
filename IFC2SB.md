@@ -8,8 +8,8 @@ And with `G.run()` it starts the space boundary generation.
 ## Graph::run()  
 A Kernel object `Kernel K(num_threads)` and an empty `unordered_map<IfcUtil::IfcBaseClass*, TopoDs_Shape> opening_shapes` are initialized. After that, Graph member functions will be called in order. (`prepare_products(K, opening_shapes)`, `process_faces(K, opening_shapes)`, `calc_faces_first_level(K)`, `process_spaces(K)`, `calc_faces_second_level(K)`, `process_model(K)`) Almost every function that is called inside these functions are member functions of Kernel. 
 
-## prepare_products(K, opening_shapes) 
 ***
+## prepare_products(K, opening_shapes) 
  
 * prepare_products(K, opening_shapes)  
 opening_shapes is empty right now, it has to do with integrate_openings_into_walls.  
