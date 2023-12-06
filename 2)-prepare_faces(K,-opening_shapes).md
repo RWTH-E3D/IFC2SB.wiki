@@ -1,7 +1,7 @@
  
 > original faces 
 * ### K.collect_original_faces(products, ifc_faces)  
-    > list<oFace> ifc_faces is a private member variable of Graph and at the moment empty. 
+    > list<oFace> ifc_faces is a private member variable of Graph and at the moment empty. For every product in products, TopExp_Explorer searches for TopAbs_SHELL in the TopoDsShape of the product. 
 
 
 ***
