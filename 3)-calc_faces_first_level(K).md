@@ -1,4 +1,6 @@
  
 > first level space boundaries 
 * ### remove_triangulation(ifc_faces)  
-    > 
+    > remove triangulation attached to faces, to reduce fusing time
+* ### fuse_original_faces(fuse, ifc_faces, faces_1st_level, fuzzy_tol, face_id_counter)
+    > fuse is an empty TopoDS_Shape declared in the scope of calc_faces_first_level function and list<cFace> faces_1st_level is a member variable of Graph, which is also empty at the moment. list<oFace> ifc_faces is the list of original faces, from prepare_faces. Every oFace.face (TopoDS_Face) in ifc_faces,  will be fused with the General Fuse Algorithm, BOPAlgo_Builder. Then for every oFace in ifc_faces, a list of shapes Modified from that oFace.face will be initialized. If the face was not modified: this face will be added to faces_1st_level. If face was modified into one or more new faces: all those modified faces that we have saved in the list mentioned above will be added to the faces_1st_level, but not the was that these new faces were modified from. This is done by faces_1st_level.emplace_back(TopoDS::Face(shape from the list), &orig_face, face_id) with the cFace(TopoDS_Face face, oFace* ancestor, unsigned int id) constructor. At the end, fuse = builder.Shape() will be set. The result of the General Fuse algorithm itself is a compound containing all split parts of the arguments and with this assignation, fuse is that compound. 
