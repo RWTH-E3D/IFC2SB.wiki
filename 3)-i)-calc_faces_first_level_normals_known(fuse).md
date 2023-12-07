@@ -1,0 +1,3 @@
+* ### [update_half_edges(faces_1st_level)]()
+* ### [update_face_adjacencies(faces_1st_level, fuse)]() 
+    > create network of cFace-half edge-cFace. `TopExp:MapShapesandAncestors(fuse, TopAbs_EDGE, TopAbs_FACE, edgeFaceMap)` will be called. This explorer function searches through the compound fuse and for every TopAbs_EDGE, finds all of the TopAbs_FACEs that have a reference to that edge. This way, pairs of `<TopAbs_EDGE, list<TopAbs_FACE>>` will be saved to `edgeFaceMap`. Then, for every cFace in `faces_1st_level`: the list<TopAbs_FACE> in `edgeFaceMap` for every halfedge of that `cFace.ancestor` (its related oFace) will be written to the cFace list `cFace.adjacent_faces`.
