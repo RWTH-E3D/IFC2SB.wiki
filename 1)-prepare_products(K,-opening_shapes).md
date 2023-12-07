@@ -13,7 +13,20 @@
 * ### K.generate_shapes_from_ifc_guids(model, settings, products, non_void_filling_products, ...)  
     > all the arguments except `non_void_filling_products` are private member variables of Graph. `geom_iterator` is an iterator that iterates on the input IFC file (IfcOpenShell literature). This `geom_iterator` is filtered with the Global IDs of `non_void_filling_products`. geom_iterator points to a geometrical object from IfcGeom::Element class (again IfcOpenShell literature). By going in order, `TopoDs_Shapes` of these geometrical objects are generated and these objects are loaded to the `list<Product> products` by products.emplace_back(geom_object->product(), geom_object->guid(), TopoDs_Shape) with the constructor `Product(IfcUtil::IfcBaseEntity *ifcproduct, std::string guid, TopoDS_Shape shape)`. Here geom_object->product() is reached through the member variable IfcUtil::IfcBaseEntity* product_ from the IfcGeom::Element class. `list<Product> products` is a private member variable of Graph, that includes Product class instances containing e.g. geometry of IFC products. Also, store aabb values of the building. `bounds_min= geom_iterator.bounds_min()` (Minimum coordinates of AABB of all products) and `bounds_max= geom_iterator.bounds_max()` (Maximum coordinates of AABB of all products), where AABB is the short for Axis‑Aligned Bounding Box.  
 * ### check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6))  
-    > analyze the products with some self checks and `BRepCheck_Analyzer`, which is a framework to check the overall validity of a shape. For a shape to be valid in Open CASCADE, it - or its component subshapes - must respect certain criteria. These criteria are checked by the function `IsValid`. `bool valid` is a member variable of Product, that we use to set a flag about the shape's validity. The reasons one may be invalid are as followed: It references no underlying shape with the potential to be given a location and an orientation (IsNull). Shape has a volume smaller than 1.0e-8. There is no shell. Face does not belong to a shell in product. Shell is not closed. Shell is not consistently oriented. Shell normals pointing inwards. Shell has bad edges(Open CASCADE literature). Shell has free edges(Open CASCADE literature). Face/Wire/Edge/Vertex is not valid according to the `IsValid()` function. If none of these come in, than `product.valid=true` will be set, otherwise it is false.  
+    > analyze the products with some self checks and `BRepCheck_Analyzer`, which is a framework to check the overall validity of a shape. For a shape to be valid in Open CASCADE, it - or its component subshapes - must respect certain criteria. These criteria are checked by the function `IsValid`. `bool valid` is a member variable of Product, that we use to set a flag about the shape's validity. The reasons one may be invalid are as followed:  
+    > 
+    > * It references no underlying shape with the potential to be given a location and an orientation (IsNull).  
+    > * Shape has a volume smaller than 1.0e-8.  
+    > * There is no shell.  
+    > * Face does not belong to a shell in product.  
+    > * Shell is not closed.  
+    > * Shell is not consistently oriented.  
+    > * Shell normals pointing inwards.  
+    > * Shell has bad edges(Open CASCADE literature).  
+    > * Shell has free edges(Open CASCADE literature).  
+    > * Face/Wire/Edge/Vertex is not valid according to the `IsValid()` function.  
+
+    > If none of these come in, than `product.valid=true` will be set, otherwise it is false.  
 * ### K.fuse_products(products, l_crit(=1.0e-6))  
     > all the products that have the valid attribute as false, will have their product.shape "fused". With `BOPAlgo_Builder` a General Fuse algorithm will be performed. BOPAlgo_Builder is a base algorithm class for the algorithms in the Boolean Component. Its main purpose is to build the split parts of the argument shapes from which the result of the operations is combined. The result of the General Fuse algorithm itself is a compound containing all split parts of the arguments. And then all the faces from this result compound will be sewed with `BRepBuilderAPI_Sewing`. The result shape `TopoDS_Shape& SewedShape()` will be set as the `product.shape`.  
 * ### check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6)) 
