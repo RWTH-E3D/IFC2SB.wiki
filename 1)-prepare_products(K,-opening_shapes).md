@@ -29,7 +29,7 @@
     > If none of these come in, than `product.valid=true` will be set, otherwise it is false.  
 * ### [K.fuse_products(products, l_crit(=1.0e-6))](https://github.com/jansetesen/IFC2SB/blob/master/src/Kernel.cpp#L3257)  
     > all the products that have the valid attribute as false, will have their product.shape "fused". With `BOPAlgo_Builder` a General Fuse algorithm will be performed. BOPAlgo_Builder is a base algorithm class for the algorithms in the Boolean Component. Its main purpose is to build the split parts of the argument shapes from which the result of the operations is combined. The result of the General Fuse algorithm itself is a compound containing all split parts of the arguments. And then all the faces from this result compound will be sewed with `BRepBuilderAPI_Sewing`. The result shape `TopoDS_Shape& SewedShape()` will be set as the `product.shape`.  
-* ### [check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6))](https://github.com/jansetesen/IFC2SB/wiki/1)-prepare_products(K,-opening_shapes)#check_productsproducts-5--l_crit10e-6-l_crit10e-6) 
+* ### [check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6))](https://github.com/jansetesen/IFC2SB/wiki/1\)-prepare_products(K,-opening_shapes)#check_productsproducts-5--l_crit10e-6-l_crit10e-6) 
     > same function again to make sure that the new shapes really are correct.
 * ### [remove_products(products)](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_pre.cpp#L1072C18-L1072C18)  
     > remove the products that are !product.valid from the products list. 
