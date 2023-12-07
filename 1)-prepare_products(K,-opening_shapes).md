@@ -19,7 +19,10 @@
 * ### check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6)) 
     > again.  (do we need that again?)
 * ### remove_products(products)  
-    > remove the products that are !product.valid from the products list.  
+    > remove the products that are !product.valid from the products list. 
+ 
+![fuse_products drawio (6)](https://github.com/jansetesen/IFC2SB/assets/140166578/0eb2da81-f4f0-4fe4-b3e8-fa3a59cf0b11)
+
 * ### ifcspaces = K.create_shapes_of_IfcSpaces(model, settings)
     > filter a geom_iterator by `entity_filter.entity_names= "IfcSpace"`. An empty `list<ifcspaceInfo> old_spaces` will be initialized, where ifcspaceInfo is a struct with elements (IfcUtil::IfcBaseEntity geom_object->product(), string geom_object->guid(), TopoDS_Solid solid, Bnd_Box bnd = aabb(TopoDS_Shape of the geom_object, 0.01), double volume(TopoDS_Solid solid)). The objects in the IfcFile, as long as they meet the filter requirement (entity_names= "IfcSpace"), will be iterated and their TopoDsShapes will be generated. Then these shapes will be healed (ShapeHealing(TopoDS_Shape S).heal_shape() is a separate algorithm itself) and they will be pushed to old_spaces with their infos as above. At the end `old_spaces` will be returned to `list<ifcspaceInfo> ifcspaces`.  
 
