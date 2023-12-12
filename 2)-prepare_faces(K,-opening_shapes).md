@@ -5,4 +5,4 @@
 
 
 ***
-At the end of `prepare_faces(...)`, there is a *`list<oFace> ifc_faces`* which contains the original faces, also the faces coming from IFC file or derived from them by offsetting. These are the **faces of the actual IfcBuildingElements**.
+At the end of `prepare_faces(...)`, there is a **`list<oFace> ifc_faces`** which contains the original faces, also the faces coming from IFC file or derived from them by offsetting. These are the **faces of the actual IfcBuildingElements**.
