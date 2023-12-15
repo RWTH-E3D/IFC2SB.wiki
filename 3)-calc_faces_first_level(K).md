@@ -12,4 +12,7 @@
     >      calc_faces_first_level_normals_known(fuse);  
     >  else  
     >      calc_faces_first_level_normals_unknown(fuse, K);  
-    > ```
+    > ```  
+
+***
+At the end of `calc_faces_first_level(K)`, there is `list<cFace> faces_1st_level` that contains the result faces from fusion of the faces of the actual IfcBuildingElements (oFaces). And according to the number of faces of unknown orientation, [calc_faces_first_level_normals_known(fuse)](https://github.com/jansetesen/IFC2SB/wiki/3\)-i\)-calc_faces_first_level_normals_known(fuse)) or [calc_faces_first_level_normals_unknown(fuse, K)](https://github.com/jansetesen/IFC2SB/wiki/3\)-i\)-calc_faces_first_level_normals_unknown(fuse,-K)) will be called.
