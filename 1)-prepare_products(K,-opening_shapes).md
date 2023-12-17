@@ -1,5 +1,5 @@
  
-> opening_shapes is empty right now, it has to do with integrate_openings_into_walls.  
+> opening_shapes is empty right now, it has to do with [integrating openings into walls](https://github.com/jansetesen/IFC2SB/wiki/1\)-prepare_products(K,-opening_shapes)#opening_shapes--kgenerate_opening_shapesmodel-settings-opening_guids).  
 * ### [K.read_ifc_file(input, model)](https://github.com/jansetesen/IFC2SB/blob/master/src/Kernel_mod.cpp#L6)  
     > model is an IfcFile unique pointer. The input file from graph is moved/parsed to model.  
 * ### [K.check_ifc_schema(model)](https://github.com/jansetesen/IFC2SB/blob/master/src/Kernel_pre.cpp#L6)  
