@@ -6,5 +6,8 @@
 
 * ### add_prism_faces(ifc_faces, face_offset_length, offset_entities)
     > adding extended faces to the ifc_faces but this code line never gets hit because the condition for this function to be called is `if (face_offset_length > 1.0e-6)`. And face_offset_length is set to 0 in the constructor of Graph. 
+
+* ### K.create_void_filling_cuts_in_products(products, ifc_faces, opening_shapes, bool simplifyOpeningElement (false), model, settings)
+    > 
 ***
 At the end of `prepare_faces(...)`, there is a **`list<oFace> ifc_faces`** which contains the original faces, also the faces coming from IFC file or derived from them by offsetting. These are the **faces of the actual IfcBuildingElements**.
