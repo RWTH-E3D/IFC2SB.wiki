@@ -8,3 +8,5 @@ All face normals are known.
     > 
     > [![OCCT Topology](https://github.com/jansetesen/IFC2SB/assets/140166578/b9cd083c-4de1-4172-bbed-bce2eff788fd)](http://cupofcad.com/2022/12/16/topology-in-occt-part-2/)  
 
+* ### [identify_duplicate_faces(faces_1st_level, ranks)](https://github.com/jansetesen/IFC2SB/blob/11a691d6118db7fc14c216e4038a063b59b2dc77/src/Kernel.cpp#L172)  
+    > 
