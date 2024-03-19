@@ -22,3 +22,8 @@ All face normals are known.
     > 
     > [![OCCT Topology](https://github.com/jansetesen/IFC2SB/assets/140166578/b9cd083c-4de1-4172-bbed-bce2eff788fd)](http://cupofcad.com/2022/12/16/topology-in-occt-part-2/)  
 
+* ### [remove_adjacency_by_orientation(faces_1st_level)](https://github.com/jansetesen/IFC2SB/blob/270796c297ca5d14ab06189460daa9ad4bb41a39/src/Kernel.cpp#L351)  
+    > adjacencies are removed, if faces can not build a proper shell.  
+
+* ### [identify_hanging_faces(faces_1st_level)](https://github.com/jansetesen/IFC2SB/blob/6fc8a6d4075597a5dbe84c2d344026fcf386d285/src/Kernel.cpp#L363)  
+    > identify faces that don't have adjacent faces on all edges.  
