@@ -27,3 +27,6 @@ All face normals are known.
 
 * ### [identify_hanging_faces(faces_1st_level)](https://github.com/jansetesen/IFC2SB/blob/6fc8a6d4075597a5dbe84c2d344026fcf386d285/src/Kernel.cpp#L363)  
     > identify faces that don't have adjacent faces on all edges.  
+
+* ### [find_spaces(faces_1st_level, spaces, space_id_counter)](https://github.com/jansetesen/IFC2SB/blob/270796c297ca5d14ab06189460daa9ad4bb41a39/src/Kernel.cpp#L406)  
+    > For each cface in faces_1st_level, a `std::set<cFace*> spaceFaces` is initialized, which contains the `adjacentfaces` of that cFace and all the `adjacentfaces` of these adjacentfaces. With this set a space object is created by `spaces.emplace_back(space_id, spaceFaces, false)` with the constructor `Space(unsigned int _id, std::set<cFace *> &_faces, bool update_faces_after_sewing) : FirstLvl(_faces), id(_id)`. Then every cFace in that set will have their private member variable `cFace.space` set to a pointer to that space object. And the space will have its private member variable space.FirstLvl to the spaceFaces set.  
