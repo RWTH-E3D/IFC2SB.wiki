@@ -5,3 +5,11 @@
 * ### initialize_space_solid_classifiers(spaces)  
     > calculate solid classifiers of spaces used in point in shell operations. Every space object has `std::unique_ptr<BRepClass3d_SolidClassifier> classifier` as a private member variable. In this function these variables will be initialized with `classifier = std::make_unique<BRepClass3d_SolidClassifier>(shell)`. `BRepClass3d_SolidClassifier` is used to check if a point is inside or outside a solid body. For example one may use `classifier.Perform(const gp_Pnt& P, const Standar_Real tolerance)` with a sample point P=(x,y,z) to check if the sample point lies in that shell with the passed tolerance. The result can be found such as `classifier.State()==TopAbs_IN` or `TopAbs_OUT`. 
 
+* ### remove_invalid_spaces(spaces, faces_1st_level)  
+    > remove invalid spaces, e.g. railings hanging in the air. With the function update_space_neighbourships, space.nbs will be set. std::set<Space *> Space::nbs private member variable is short for "neighbours". And then every space in spaces except the facade space will be investigated. For that there are four criterias for a space to be invalid.  
+    > * Criteria 1) space in space:  
+    > For a random gp_Point in the investigated space, it will be checked with the classifier if it is also in any of the neighbour spaces. If yes, it means that the space is located within space and it will be removed.  
+    > * Criteria 2) small volume:  
+    > If space.Volume() < 0.1, it will be deleted. 
+    > * Criteria 3) surrounds a building element and not an air volume:  
+    > 
