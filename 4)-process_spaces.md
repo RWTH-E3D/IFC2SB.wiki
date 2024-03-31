@@ -1,5 +1,5 @@
 * ### identify_facade_space(spaces)  
-    > get outer hull of building. The space that has the biggest volume in spaces will be set as the outer hull of the building by `space.is_facade=true` and `space->shell.Complement`, which complements the private member variable `TopAbs_Orientation myOrient` of the shell's `TopoDsShape`.  
+    > get outer hull of building. The space that has the biggest positive volume in spaces will be set as the outer hull of the building by `space.is_facade=true` and `space->shell.Complement`, which complements the private member variable `TopAbs_Orientation myOrient` of the shell's `TopoDsShape`.  
 
 
 * ### initialize_space_solid_classifiers(spaces)  
@@ -12,4 +12,8 @@
     > * Criteria 2) small volume:  
     > If space.Volume() < 0.1, it will be deleted. 
     > * Criteria 3) surrounds a building element and not an air volume:  
-    > 
+    > Space is not the outer hull/facade and its shell has a volume < 0, which means that the shell normals are pointing inwards. It will be deleted  
+    > * Criteria 4: consisting of one product only:  
+    > has only faces from one product, which is impossible for a valid space. It will be deleted.  
+    >     
+    > The cfaces in faces_1st_level that are belonging to space will be to "inner" (for ray tracing later) and "trash".  
