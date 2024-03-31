@@ -16,5 +16,7 @@
     > * Criteria 4: consisting of one product only:  
     > has only faces from one product, which is impossible for a valid space. It will be deleted.  
     >     
-    >  
     > The cfaces in faces_1st_level that are belonging to space will be to "inner" (for ray tracing later) and "trash".  
+
+* ### nonoffset_inner_or_coplanar_faces(faces_1st_level, faces_non_sb, bool consider_duplicates = true)  
+    > 
