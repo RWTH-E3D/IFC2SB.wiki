@@ -22,8 +22,10 @@
     > remove trash faces and adjacency information of trashed faces  
 
 * ### unify_cFaces(faces_1st_level, bool close_filled_wall_holes)  
-    > unify faces in faces_1st_level with adjacent faces (neighbours) from the same original face, (if they are from the same SB type). Faces that were already merged with another face are set to trash and then skipped. Finding which faces will be unified is done as followed: get all adjacent faces (not only next neighbour) of the face on all edges fulfilling the conditions starting from "this" face, find all faces from 1) the same original face with 2) the same sb type 3) same space behind 4) same material path 5) ... but "this" face won't be added to the list. 
-![image](https://github.com/jansetesen/IFC2SB/assets/140166578/a71eef0b-567e-4c3f-bb26-251d68a88d51)
+    > unify faces in faces_1st_level with adjacent faces (neighbours) from the same original face, (if they are from the same SB type). Faces that were already merged with another face are set to trash and then skipped. Finding which faces will be unified is done as followed: get all adjacent faces (not only next neighbour) of the face on all edges fulfilling the conditions starting from "this" face, find all faces from 1) the same original face with 2) the same sb type 3) same space behind 4) same material path 5) ... but "this" face won't be added to the list.  
+    >    
+    > ![image](https://github.com/jansetesen/IFC2SB/assets/140166578/a71eef0b-567e-4c3f-bb26-251d68a88d51)  
+    >   
     > And then that `std::set<cFace *> faces_to_unify` will be unified with the source cFace with the Opencascade algorithm `ShapeUpgrade_UnifySameDomain`.  
 
 * ### update_adjacence_map_after_unification(faces_1st_level)  
