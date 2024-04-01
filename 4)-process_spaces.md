@@ -8,15 +8,22 @@
 * ### remove_invalid_spaces(spaces, faces_1st_level)  
     > remove invalid spaces, e.g. railings hanging in the air. With the function update_space_neighbourships, space.nbs will be set. std::set<Space *> Space::nbs private member variable is short for "neighbours". And then every space in spaces except the facade space will be investigated. For that there are four criterias for a space to be invalid.  
     > * Criteria 1) space in space:  
-    > For a random gp_Point in the investigated space, it will be checked with the classifier if it is also in any of the neighbour spaces. If yes, it means that the space is located within space and it will be removed.  
+    > For a random gp_Point in the investigated space, it will be checked with the classifier if it is also in any of the neighbour spaces. If yes, it means that the space is located within space and it will be set to trash.  
     > * Criteria 2) small volume:  
-    > If space.Volume() < 0.1, it will be deleted. 
+    > If space.Volume() < 0.1, it will be set to trash. 
     > * Criteria 3) surrounds a building element and not an air volume:  
-    > Space is not the outer hull/facade and its shell has a volume < 0, which means that the shell normals are pointing inwards. It will be deleted  
+    > Space is not the outer hull/facade and its shell has a volume < 0, which means that the shell normals are pointing inwards. It will be set to trash.  
     > * Criteria 4: consisting of one product only:  
-    > has only faces from one product, which is impossible for a valid space. It will be deleted.  
+    > has only faces from one product, which is impossible for a valid space. It will be set to trash.  
     >     
     > The cfaces in faces_1st_level that are belonging to space will be to "inner" (for ray tracing later) and "trash".  
 
-* ### nonoffset_inner_or_coplanar_faces(faces_1st_level, faces_non_sb, bool consider_duplicates = true)  
-    > 
+* ### remove_trash_and_face_adjacency(faces_1st_level)  
+    > remove trash faces and adjacency information of trashed faces  
+
+* ### unify_cFaces(faces_1st_level, false)  
+    > unify first level faces_1st_level with adjacent neighbours. Unify faces with adjacent faces from the original face, (if they are from the same SB type). Faces that were already merged with another face are set to trash and then skipped. Finding which faces will be unified is done as followed: get all adjacent faces (not only next neighbour) of the face on all edges fulfilling the conditions starting from "this" face, find all faces from 1) the same original face with 2) the same sb type 3) same space behind 4) same material path 5) ... but "this" face won't be added to the list. 
+![image](https://github.com/jansetesen/IFC2SB/assets/140166578/a71eef0b-567e-4c3f-bb26-251d68a88d51)
+    > And then that `std::set<cFace *> faces_to_unify` will be unified with the source cFace with the Opencascade algorithm ShapeUpgrade_UnifySameDomain.  
+
+* ### update_adjacence_map_after_unification(faces_1st_level)
