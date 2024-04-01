@@ -21,9 +21,24 @@
 * ### remove_trash_and_face_adjacency(faces_1st_level)  
     > remove trash faces and adjacency information of trashed faces  
 
-* ### unify_cFaces(faces_1st_level, false)  
+* ### unify_cFaces(faces_1st_level, bool close_filled_wall_holes)  
     > unify first level faces_1st_level with adjacent neighbours. Unify faces with adjacent faces from the original face, (if they are from the same SB type). Faces that were already merged with another face are set to trash and then skipped. Finding which faces will be unified is done as followed: get all adjacent faces (not only next neighbour) of the face on all edges fulfilling the conditions starting from "this" face, find all faces from 1) the same original face with 2) the same sb type 3) same space behind 4) same material path 5) ... but "this" face won't be added to the list. 
 ![image](https://github.com/jansetesen/IFC2SB/assets/140166578/a71eef0b-567e-4c3f-bb26-251d68a88d51)
     > And then that `std::set<cFace *> faces_to_unify` will be unified with the source cFace with the Opencascade algorithm ShapeUpgrade_UnifySameDomain.  
 
-* ### update_adjacence_map_after_unification(faces_1st_level)
+* ### update_adjacence_map_after_unification(faces_1st_level)  
+
+* ### remove_trash_from_spaces(faces_1st_level, spaces)  
+    > remove the trashed faces from spaces before deleting the cfaces  
+
+* ### remove_trash(faces_1st_level, faces_trash)  
+    > deletes trash faces from faces_1st_level  
+
+* ### reduce_edges_cFaces(faces_1st_level)  
+    > merge colinear edges in faces with ShapeUpgrade_UnifySameDomain for each face in faces_1st_level (somehow it's not done by unify_cFaces()).  
+
+* ### process_space_shells_for_export(spaces, bool skip_facade = false)  
+    > process space shell for export as IfcSpace. Remove seam edges and with ShapeUpgrade_UnifySameDomain unify faces of the space to get a solid space and unify edges.  
+  
+* ### site(model, settings, faces_1st_level, spaces, face_id_counter)  
+    > split external (facade) faces by IfcSite
