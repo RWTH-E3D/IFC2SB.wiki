@@ -22,7 +22,7 @@
     > remove trash faces and adjacency information of trashed faces  
 
 * ### unify_cFaces(faces_1st_level, bool close_filled_wall_holes)  
-    > unify faces in faces_1st_level with adjacent faces (neighbours) from the same original face, (if they are from the same SB type). Faces that were already merged with another face are set to trash and then skipped. Finding which faces will be unified is done as followed: get all adjacent faces (not only next neighbour) of the face on all edges fulfilling the conditions starting from "this" face, find all faces from 1) the same original face with 2) the same sb type 3) same space behind 4) same material path 5) ... but "this" face won't be added to the list.  
+    > unify faces in faces_1st_level with adjacent faces (neighbours) from the same original face, (if they are from the same SB type). Faces that were already merged with another face are set to trash and then skipped, so that no multiple unifications are done. Finding which faces will be unified is done as followed: get all adjacent faces (not only next neighbour) of the face on all edges fulfilling the conditions starting from "this" face, find all faces from 1) the same original face with 2) the same sb type 3) same space behind 4) same material path 5) ... but "this" face won't be added to the list.  
     >    
     > ![image](https://github.com/jansetesen/IFC2SB/assets/140166578/a71eef0b-567e-4c3f-bb26-251d68a88d51)  
     >   
@@ -40,7 +40,7 @@
     > merge colinear edges in faces with `ShapeUpgrade_UnifySameDomain` for each face in `faces_1st_level` (somehow it's not done by `unify_cFaces()`).  
 
 * ### process_space_shells_for_export(spaces, bool skip_facade = false)  
-    > process space shell for export as `IfcSpace`. Remove seam edges and with `ShapeUpgrade_UnifySameDomain` unify faces of the space to get a solid space and unify edges.  
+    > process space shell for export as `IfcSpace`. Remove seam edges and rebuild the space with ` BrepTools_ReShape::Shape_Build_ReShape`. Then with `ShapeUpgrade_UnifySameDomain` unify faces of the space to get a solid closed space and unify edges. This function unifies faces or edges of the shape, which lie on the same geometry. Faces/edges are considered as `same domain ` if a group of neighbor(adjacent) faces/edges are lying coincident sufaces/curves. In this cade these faces/edges can be unified into one face/edge. UnifyFaces function tries to unify all possible faces/edges. The input shape can be of any shape type containing faces or edges, compsolid, solid, shell, wire, compound of any kind of shapes. The algorithm preserves the structure of the input shape. Such as giving the output as shell, if the input shape was a shell. As a summery this rebuild space shell is updated as the ` space.shell `. But because the space is given to this function at the beginning as pass by value, none of the changes effect the space itself. It only updates the ` space.shell `.
   
 * ### site(model, settings, faces_1st_level, spaces, face_id_counter)  
-    > split external (facade) faces by `IfcSite`
+    > split external (facade) faces by `IfcSite`. A site is a defined area of land, possibly covered with water, on which the project construction is to be completed.
