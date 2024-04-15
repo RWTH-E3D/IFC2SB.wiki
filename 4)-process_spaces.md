@@ -18,8 +18,14 @@
     >     
     > The cfaces in `faces_1st_level` that are belonging to space will be to "inner" (for ray tracing later) and "trash".  
 
+* ### nonoffset_inner_or_coplanar_faces(faces_1st_level, faces_non_sb,true)  
+    > adds the non-offset inner and coplanar faces to `faces_non_sb`   
+
 * ### remove_trash_and_face_adjacency(faces_1st_level)  
     > remove trash faces and adjacency information of trashed faces  
+
+* ### remove_inner_window_and_door_faces(faces_non_sb)
+    > remove window and door faces occurring as inner or coplanar faces. This is done for bad situations where opening integration into wall did not work and faces prevent wall faces from unifying. All the cFaces with `if(cface.IsOpening() || cface.IsIfcClass("IfcWindow") || cface.IsIfcClass("IfcDoor"))` will be removed from `faces_non_sb`.
 
 * ### unify_cFaces(faces_1st_level, bool close_filled_wall_holes)  
     > unify faces in faces_1st_level with adjacent faces (neighbours) from the same original face, (if they are from the same SB type). Faces that were already merged with another face are set to trash and then skipped, so that no multiple unifications are done. Finding which faces will be unified is done as followed: get all adjacent faces (not only next neighbour) of the face on all edges fulfilling the conditions starting from "this" face, find all faces from 1) the same original face with 2) the same sb type 3) same space behind 4) same material path 5) ... but "this" face won't be added to the list.  
