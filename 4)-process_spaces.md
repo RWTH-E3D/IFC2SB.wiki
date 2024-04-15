@@ -19,7 +19,7 @@
     > The cfaces in `faces_1st_level` that are belonging to space will be to "inner" (for ray tracing later) and "trash".  
 
 * ### nonoffset_inner_or_coplanar_faces(faces_1st_level, faces_non_sb,true)  
-    > adds the non-offset inner and coplanar faces to `faces_non_sb`   
+    > adds the non-offset inner and coplanar faces to `faces_non_sb` by checking `!cface.IsOffset() && (cface.IsInner() || cface.IsCoplanar())`.      
 
 * ### remove_trash_and_face_adjacency(faces_1st_level)  
     > remove trash faces and adjacency information of trashed faces  
