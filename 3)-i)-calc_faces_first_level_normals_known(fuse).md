@@ -9,7 +9,7 @@ All face normals are known.
     > For example, edge E5 of the tetrahedron has two half-edges belonging to F2 and F3 respectively. The half-edge structure contains two copies of each edge, which are called half-edges. For each half-edge, its start node, its orientation, the associated face, the previous and next edge on the same face and its partner half-edge are stored. In this function `faces_1st_level` will get their non-seam half-edges from their face. The `unordered halfedges map` is a private member variable from class cFace and is at the moment empty. For every cFace in faces_1st_level, each `TopAbs_EDGE` that this cFace owns will be investigated. If the TopAbs_EDGE has its `TopAbs_Orientation` neither as `TopAbs_FORWARD` nor `TopAbs_REVERSED`, the hash of that edge will be added to the `halfedges` map of related cFace. (This also means skipping seam edges, since seam edges have their orientations either as FORWARD or REVERSED.) So basically `halfedges map <unsigned int edge_id, TopoDS_Shape edge_shape>` stores the halfedges a face has.  
 
 * ### nonoffset_inner_or_coplanar_faces(faces_1st_level, faces_non_sb)  
-    > adds the non-offset inner and coplanar faces to faces_non_sb   
+    > adds the non-offset inner and coplanar faces to `faces_non_sb`   
 
 * ### [identify_duplicate_faces(faces_1st_level, ranks)](https://github.com/jansetesen/IFC2SB/blob/11a691d6118db7fc14c216e4038a063b59b2dc77/src/Kernel.cpp#L172)  
     > identify material-material faces by checking face normals of faces with same id (which were created during fuse, when to faces were coplanar). For each id belonging to a cFace in `faces_1st_level`, the cFaces that have this same id are grouped into lists. And these lists are saved to a `std::unordered_map<unsigned int id, std::list<cFace *> faces_with_same_id>`. The reason why this happened is that the hash of a TopoDS_Shape is computed from the TShape and the Location of the shape. The Orientation is not used. So coplanar faces can have same ID, even if they are oppositely oriented. Within lists of faces that share the same id, when there are more than one materialface in the same list (materialfaces / materialfaces + offsetfaces), all the offsetfaces will be set as trash and between materialfaces if their normals are all same, the face with the highest ranking (lowest number) will be kept and others will be set as trash. But if their normals are different, all of them will be set as trash.
@@ -35,7 +35,7 @@ All face normals are known.
     > identify faces that don't have adjacent faces on all edges.  
 
 * ### nonoffset_hanging_faces(faces_1st_level, faces_non_sb) 
-    > adds the non-offset hanging faces to faces_non_sb
+    > adds the non-offset hanging faces to `faces_non_sb`
 
 * ### [find_spaces(faces_1st_level, spaces, space_id_counter)](https://github.com/jansetesen/IFC2SB/blob/270796c297ca5d14ab06189460daa9ad4bb41a39/src/Kernel.cpp#L406)  
     > For each cface in faces_1st_level, a `std::set<cFace*> spaceFaces` is initialized, which contains the `adjacentfaces` of that cFace and all the `adjacentfaces` of these adjacentfaces. With this set a space object is created by `spaces.emplace_back(space_id, spaceFaces, false)` with the constructor `Space(unsigned int _id, std::set<cFace *> &_faces, bool update_faces_after_sewing) : FirstLvl(_faces), id(_id)`. Then every cFace in that set will have their private member variable `cFace.space` set to a pointer to that space object. And the space will have its private member variable space.FirstLvl to the spaceFaces set.  
