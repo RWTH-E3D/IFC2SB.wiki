@@ -1,4 +1,4 @@
-## If you want to build the container by yourself, use [Dockerfile](add/Dockerfile).  
+# If you want to build the container by yourself, use [Dockerfile](add/Dockerfile).  
 * **to build the dockerfile:**  
 cd $HOME/IFC2SB  
 sudo docker build -t ifc2sb -f add/Dockerfile .  
@@ -8,7 +8,7 @@ sudo docker run -it -v $HOME:/mnt ifc2sb /bin/bash
 cd /opt/ifc2sb/code/build  
 ./IFC2SB -j8 --graph /mnt/IFCfiles/BIM-ESH-EG.ifc  
 
-## But it is also possible to use the already built docker image from DockerHub.  
+# But it is also possible to use the already built docker image from DockerHub.  
 sudo docker pull jansetesen1/ifc2sb:latest3  
 sudo docker run -it -v $HOME:/mnt jansetesen1/ifc2sb:latest3 /bin/bash
 
