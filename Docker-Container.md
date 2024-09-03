@@ -1,8 +1,8 @@
 ### If you want to build the container by yourself, use [Dockerfile](add/Dockerfile).  
 * **to build the dockerfile:**  
-> 'cd $HOME/IFC2SB  
-> sudo docker build -t ifc2sb -f add/Dockerfile .  
-> sudo docker run -it -v $HOME:/mnt ifc2sb /bin/bash'  
+ 'cd $HOME/IFC2SB  
+ sudo docker build -t ifc2sb -f add/Dockerfile .  
+ sudo docker run -it -v $HOME:/mnt ifc2sb /bin/bash'  
 
 * **inside the container to run the code:**  
 > cd /opt/ifc2sb/code/build  
