@@ -9,6 +9,7 @@
  `./IFC2SB -j8 --graph /mnt/IFCfiles/BIM-ESH-EG.ifc`  
 
 ### But it is also possible to use the already built docker image from DockerHub.  
+* **pull and run the docker image:** 
  `sudo docker pull jansetesen1/ifc2sb:latest3`  
  `sudo docker run -it -v $HOME:/mnt jansetesen1/ifc2sb:latest3 /bin/bash`
 
