@@ -13,9 +13,9 @@
  `sudo docker pull jansetesen1/ifc2sb:latest3`  
  `sudo docker run -it -v $HOME:/mnt jansetesen1/ifc2sb:latest3 /bin/bash`
 
-### Explanation:
-- **`sudo docker run`**: Runs the Docker container with elevated privileges.
-- **`-it`**: Starts an interactive terminal session.
-- **`-v $HOME:/mnt`**: Mounts your home directory (`$HOME`) into the container at the `/mnt` directory inside the container. This allows you to access files from your host system within the container.
-- **`jansetesen1/ifc2sb:latest3`**: Specifies the Docker image to run.
-- **`/bin/bash`**: Opens a bash shell inside the container, allowing you to interact with it.
+> ### Explanation:
+> - **`sudo docker run`**: Runs the Docker container with elevated privileges.
+> - **`-it`**: Starts an interactive terminal session.
+> - **`-v $HOME:/mnt`**: Mounts your home directory (`$HOME`) into the container at the `/mnt` directory inside the container. This allows you to access files from your host system within the container.
+> - **`jansetesen1/ifc2sb:latest3`**: Specifies the Docker image to run.
+> - **`/bin/bash`**: Opens a bash shell inside the container, allowing you to interact with it.
