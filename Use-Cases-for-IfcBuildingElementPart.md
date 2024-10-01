@@ -1,4 +1,4 @@
-> After clicking on the diagramms use `Ctrl +` and `Ctrl -` to zoom in and out.  
+After clicking on the diagramms use `Ctrl +` and `Ctrl -` to zoom in and out.  
 
 ### An Example Case with IfcColumn and IfcBuildingElementPart
 <a href="https://github.com/user-attachments/assets/a9f32ccb-5337-44a0-83b4-dca136d25528" target="_blank">
