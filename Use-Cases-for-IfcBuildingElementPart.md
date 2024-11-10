@@ -24,3 +24,4 @@ In situations such as, when the main product has no shape representation of itse
   <img src="https://github.com/user-attachments/assets/535c7e9a-4d14-439e-b792-2b1f09ae8d79" alt="Usage of IfcRepresentation functions drawio" style="width: 400px;"/>
 </a>  
 
+For source information about IfcOpenShell functions, [see](https://ifcopenshell.github.io/docs/rst_files/class_ifc4x3__rc1_1_1_ifc_product.html).
