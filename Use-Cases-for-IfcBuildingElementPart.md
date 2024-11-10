@@ -14,7 +14,8 @@ After clicking on the diagramms use `Ctrl +` and `Ctrl -` to zoom in and out.
 ### An Example Case with IfcCovering and IfcBuildingElementPart
 <a href="https://github.com/user-attachments/assets/7634eb0b-3385-4836-9f6c-677ce9ee189e" target="_blank">
   <img src="https://github.com/user-attachments/assets/7634eb0b-3385-4836-9f6c-677ce9ee189e" alt="IfcCovering_IfcBuildingElementPart drawio" style="width: 400px;"/>
-</a>   
+</a>  
+
 
 
 In situations such as, when the main product has no shape representation of itself or only has a 2D Curve representation, which is not enough for shape generation, it should be checked if the main product is decomposed by part products. If yes, the shape representations of these part products can be added into a compound and be saved as the shape of the main product. For that, the usage of IfcOpenShell functions are very helpful:   
