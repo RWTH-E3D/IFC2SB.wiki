@@ -20,8 +20,6 @@ After clicking on the diagramms use `Ctrl +` and `Ctrl -` to zoom in and out.
 
 In situations such as, when the main product has no shape representation of itself or only has a 2D Curve representation, which is not enough for shape generation, it should be checked if the main product is decomposed by part products. If yes, the shape representations of these part products can be added into a compound and be saved as the shape of the main product. For that, the usage of IfcOpenShell functions are very helpful:   
 
-&nbsp;  
-
 <a href="https://github.com/user-attachments/assets/535c7e9a-4d14-439e-b792-2b1f09ae8d79" target="_blank">
   <img src="https://github.com/user-attachments/assets/535c7e9a-4d14-439e-b792-2b1f09ae8d79" alt="Usage of IfcRepresentation functions drawio" style="width: 400px;"/>
 </a>  
