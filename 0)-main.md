@@ -12,4 +12,4 @@ The include_entities describe which Ifc entites should be taken into considerati
 
 ![image](https://github.com/user-attachments/assets/403aea00-782c-4743-9ff8-80f06c58b257)  
 
-The default values of threads or maximal transmission length can be modified inside main.cpp.
+The default values of threads or maximal transmission length can be modified inside main.cpp, even though the wanted values can be entered through the command line.
