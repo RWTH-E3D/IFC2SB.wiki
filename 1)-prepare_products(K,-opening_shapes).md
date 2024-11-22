@@ -28,6 +28,15 @@
 * ### [subtract_openings_from_products(products, opening_shapes)](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_pre.cpp#L1014)
     > cut opening shapes from products. Every product in products will have their shape changed to product.shape = BRepAlgoAPI_Cut(product.shape, opening shapes on that product).Shape(). See also about BRepAlgoAPI_Cut: [[1]](https://dev.opencascade.org/doc/refman/html/class_b_rep_algo_a_p_i___cut.html) and [[2]](https://docs.salome-platform.org/latest/gui/GEOM/SALOME_BOA_PA.pdf#page=41).  
     > ![subtract_openings_from_products (1)](https://github.com/jansetesen/IFC2SB/assets/140166578/5564eb7e-3f17-43b6-aa49-d579dbc44c51)  
+
+* ### [std::list<Product *> products_with_faulty_shape = Kernel::check_shells(products)](https://github.com/jansetesen/IFC2SB/blob/dfe538af67cf9db325de5dd0fa6c62e054e79b95/src/Product.cpp#L25)  
+    > check if all faces belong to a shell and shells are closed and correctly oriented. Every product in `products` list gets checked by product.CheckShells(). This function works as followed:  
+* returns false if the shape of the product is null.  
+* for every product it iterates through the `TopAbs_FACE`s inside every `TopAbs_SHELL` the product posseses. Returns false if a face does not belong to any shell in the product.  
+* checks if the shells are closed or consistently oriented using `BRepCheck_Shell` functions and returns false if not.  
+* if the volume of a shell is negative, it means that shell normals are pointing inwards. In this case it also returns false.  
+* using `ShapeAnalysis_Shell` functions, returns false if shell has bad or free edges.  
+Every product that does not pass `CheckShells()`, gets added to `products_with_faulty_shape list`.  
 * ### [check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6))](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_pre.cpp#L1231)  
     > analyze the products with some self checks and [BRepCheck_Analyzer](https://dev.opencascade.org/doc/refman/html/class_b_rep_check___analyzer.html), which is a framework to check the overall validity of a shape. For a shape to be valid in Open CASCADE, it - or its component subshapes - must respect certain criteria. [These criteria](https://dev.opencascade.org/doc/refman/html/class_b_rep_check___analyzer.html#ab1d9151bf4982aa3cce8b83b06258fe8) are checked by the function `IsValid`. `bool valid` is a member variable of Product, that we use to set a flag about the shape's validity. The reasons one may be invalid are as followed:  
     > 
