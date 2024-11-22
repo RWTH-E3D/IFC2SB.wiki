@@ -1,6 +1,6 @@
  
 > opening_shapes is empty right now, it has to do with [integrating openings into walls](https://github.com/jansetesen/IFC2SB/wiki/1\)-prepare_products(K,-opening_shapes)#opening_shapes--kgenerate_opening_shapesmodel-settings-opening_guids).  
-* ### [K.read_ifc_file(input, model)](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_mod.cpp#L6)  
+* ### [Kernel::read_ifc_file(input, model)](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_mod.cpp#L6)  
     > model is an IfcFile unique pointer. The input file from graph is moved/parsed to model.  
 * ### [K.check_ifc_schema(model)](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_pre.cpp#L6)  
     > identify the IFC schema of model with a member function of IfcFile and store it in kernel. Such as `ifcSchema=IFC4x2`.  
@@ -38,7 +38,9 @@
     > * if the volume of a shell is negative, it means that shell normals are pointing inwards. In this case it also returns false.  
     > * using `ShapeAnalysis_Shell` functions, returns false if shell has bad or free edges.  
     >   
-Every product that does not pass `CheckShells()`, gets added to `products_with_faulty_shape list`.  
+    > Every product that does not pass `CheckShells()`, gets added to `products_with_faulty_shape list`.  
+* ### [heal_products(products_with_faulty_shape)](https://github.com/jansetesen/IFC2SB/blob/dfe538af67cf9db325de5dd0fa6c62e054e79b95/src/Kernel_pre.cpp#L1208)  
+    > with `TopoDS_Shape S = ShapeHealing(product->shape).heal_shape()` a class object from ShapeHealing is initialized and 
 * ### [check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6))](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_pre.cpp#L1231)  
     > analyze the products with some self checks and [BRepCheck_Analyzer](https://dev.opencascade.org/doc/refman/html/class_b_rep_check___analyzer.html), which is a framework to check the overall validity of a shape. For a shape to be valid in Open CASCADE, it - or its component subshapes - must respect certain criteria. [These criteria](https://dev.opencascade.org/doc/refman/html/class_b_rep_check___analyzer.html#ab1d9151bf4982aa3cce8b83b06258fe8) are checked by the function `IsValid`. `bool valid` is a member variable of Product, that we use to set a flag about the shape's validity. The reasons one may be invalid are as followed:  
     > 
