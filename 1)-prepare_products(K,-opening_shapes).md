@@ -40,7 +40,7 @@
     >   
     > Every product that does not pass `CheckShells()`, gets added to `products_with_faulty_shape list`.  
 * ### [heal_products(products_with_faulty_shape)](https://github.com/jansetesen/IFC2SB/blob/dfe538af67cf9db325de5dd0fa6c62e054e79b95/src/Kernel_pre.cpp#L1208)  
-    > with `TopoDS_Shape S = ShapeHealing(product->shape).heal_shape()` a class object from ShapeHealing is initialized and 
+    > As long as the products_with_faulty_shape is not empty, every product inside it will be iterated. This function heals the shape of the product with `ShapeHealing(product->shape).heal_shape()` and sets the shape of the product to this newly generated TopoDS_Shape. 
 * ### [check_products(products, 5 * l_crit(=1.0e-6), l_crit(=1.0e-6))](https://github.com/jansetesen/IFC2SB/blob/b4f0d386f283460f11b00d7bf0830174b984be9b/src/Kernel_pre.cpp#L1231)  
     > analyze the products with some self checks and [BRepCheck_Analyzer](https://dev.opencascade.org/doc/refman/html/class_b_rep_check___analyzer.html), which is a framework to check the overall validity of a shape. For a shape to be valid in Open CASCADE, it - or its component subshapes - must respect certain criteria. [These criteria](https://dev.opencascade.org/doc/refman/html/class_b_rep_check___analyzer.html#ab1d9151bf4982aa3cce8b83b06258fe8) are checked by the function `IsValid`. `bool valid` is a member variable of Product, that we use to set a flag about the shape's validity. The reasons one may be invalid are as followed:  
     > 
