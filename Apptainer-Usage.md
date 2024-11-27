@@ -8,6 +8,10 @@
  `cd /opt/ifc2sb/code/build`  
  `./IFC2SB -j8 --graph $HOME/IFCfiles/ExampleHOM.ifc`  
 
+* **runnig a batch script inside the container (for HPC):**   
+ `sbatch batch_script.sh `   
+ `squeue --me `  
+
 > ### Explanation:
 > - **`cd $HOME/IFC2SB/add`**: Changes the directory to where you want to save the Apptainer SIF file.
 > - **`apptainer pull docker://jansetesen1/ifc2sb:latest3`**: Pulls the Docker image from DockerHub and converts it into an Apptainer SIF file.
