@@ -8,9 +8,6 @@
  `cd /opt/ifc2sb/code/build`  
  `./IFC2SB -j8 --graph $HOME/IFCfiles/ExampleHOM.ifc`  
 
-* **runnig a batch script inside the container (for HPC):**   
- `sbatch batch_script.sh `   
- `squeue --me `  
 
 > ### Explanation:
 > - **`cd $HOME/IFC2SB/add`**: Changes the directory to where you want to save the Apptainer SIF file.
