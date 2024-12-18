@@ -8,4 +8,7 @@ Boundaries second level. First project non boundary faces onto boundary faces an
 
 * ### K.clip_faces(faces_1st_level, faces_2nd_level, M_planar, M_curved, max_transmission_length, double fuzzy_tol = 1.0e-5, face_id_counter)  
     >  ![Clipping drawio](https://github.com/user-attachments/assets/1dfe2828-f972-474d-a1e0-2f3cc890c291)  
+    >  The projection of surrounding surfaces onto a Space Boundary (SB) is performed "from the perspective of the SB." The projection vector therefore corresponds to the normal of the boundary surface. For a projection, only those physical surfaces are considered that lie within the negative half-space of the SB and whose distance does not exceed the maximum transmission length.  
+    >  ![Clipping_2 drawio](https://github.com/user-attachments/assets/bcde630d-c860-4cfb-9e29-03da146756ce)  
+    >  Thats's why only the orange surfaces are projected onto the SB. For this purpose, the algorithms BRepAlgoAPI_Common and BRepAlgo_Builder (fuse) from OCCT are used.  
 
