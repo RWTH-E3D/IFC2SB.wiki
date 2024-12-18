@@ -7,4 +7,5 @@ Boundaries second level. First project non boundary faces onto boundary faces an
     >   SB faces mutual clipping, virtual faces are excluded  
 
 * ### K.clip_faces(faces_1st_level, faces_2nd_level, M_planar, M_curved, max_transmission_length, double fuzzy_tol = 1.0e-5, face_id_counter)  
-    >  
+    >  ![Clipping drawio](https://github.com/user-attachments/assets/1dfe2828-f972-474d-a1e0-2f3cc890c291)  
+
